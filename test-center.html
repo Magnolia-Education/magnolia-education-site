@@ -191,6 +191,56 @@
     .notes li { scroll-margin-top: 84px; }
     .sheet .signoff { margin-top: 2rem; }
     @media (max-width: 480px) { .guide-page { font-size: 16px; padding-top: calc(68px + 1rem); padding-bottom: 1rem; } }
+    /* Collapsible like the exam study guide (Rachit, 2026-12-18: "Make the test center also collapsable"). */
+    .toggle-all { display: flex; justify-content: flex-end; margin-top: 1.6rem; }
+    .toggle-all button { font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--navy); background: none;
+      border: 1px solid var(--beige); border-radius: 999px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
+    .toggle-all button:hover { background: var(--cream); }
+    .toggle-all button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+    /* A section: a numbered heading row with a chevron, the whole row clickable. */
+    details { scroll-margin-top: 84px; }
+    summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.75rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; border-radius: 6px; }
+    summary .chev { margin-left: auto; flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--cream); color: var(--navy); transition: transform .2s, background .2s; }
+    summary .chev svg { width: 16px; height: 16px; }
+    details[open] > summary .chev { transform: rotate(180deg); }
+    summary:hover .chev { background: var(--coral-pale); color: var(--coral-text); }
+
+    details.section { border-top: 1.5px solid var(--beige); margin-top: 0.5rem; }
+    details.section > summary { padding: 1.1rem 0; }
+    details.section > summary h2 { font-family: var(--font-display); font-weight: 500; color: var(--navy); font-size: 1.55rem; line-height: 1.2; display: flex; gap: 0.6rem; }
+    details.section > summary h2 .num { color: var(--coral); min-width: 1.2rem; }
+    details.section > summary:hover h2 { color: var(--coral-text); }
+    details.section > .body { padding: 0 0 1.4rem; }
+    details.section:last-of-type { border-bottom: 1.5px solid var(--beige); }
+
+    /* An item inside a section: a card-like row, the title in bold. */
+    .items { display: flex; flex-direction: column; gap: 8px; margin-top: 0.9rem; }
+    details.item { border: 1px solid var(--beige); border-radius: 10px; background: var(--white); transition: border-color .2s; }
+    details.item:hover, details.item[open] { border-color: #d9d2c6; }
+    details.item > summary { padding: 12px 14px; min-height: 52px; }
+    details.item > summary .t { font-weight: 600; color: var(--navy); line-height: 1.35; }
+    details.item > summary .n { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--coral-pale); color: var(--coral-text);
+      font-weight: 700; font-size: 0.85rem; display: grid; place-items: center; }
+    details.item > summary .chev { width: 28px; height: 28px; }
+    details.item > .body { padding: 0 14px 14px; }
+    details.item > .body p { margin: 0; }
+
+    /* The Practice Exam Party, set apart like the draft's dashed box. */
+    details.item.bonus { border: 2px dashed var(--coral); }
+    .bonus .tag { flex-shrink: 0; background: var(--coral); color: #fff; font-size: 0.7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 10px; border-radius: 99px; }
+    .mock { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+    .mock div { border: 1px solid var(--beige); border-radius: 10px; padding: 14px 16px; }
+    .mock h3 { font-family: var(--font-display); font-weight: 500; color: var(--navy); font-size: 1.3rem; margin: 0 0 4px; }
+    .mock p { margin: 2px 0 !important; font-size: 0.92rem; }
+    @media (max-width: 600px) { .mock { grid-template-columns: minmax(0, 1fr); } }
+
+    @media print { details > .body { display: block !important; } summary .chev, .toggle-all { display: none; } }
+    details.section > summary h2 { margin: 0; }
+    .items + p { margin-top: 1rem; }
   </style>
 </head>
 <body>
@@ -252,44 +302,115 @@
 
   <p>Your Magnolia portal now has a Test Center. It keeps every test and quiz you write this year in one list, named for you, and turns each one into a <strong>blank copy</strong> you can redo and an <strong>answer key</strong> you can check yourself against.</p>
 
-  <h2><span class="num">1.</span>Why we built it</h2>
-  <p>A marked test shows exactly what a student understands and what they don't. Going over tests during the semester is hard, though. Tutoring time is limited, the course keeps moving, and tests often come back weeks after they were written, when the class is already two units further on.</p>
-  <p>So tests tend to pile up until January, when there is too much to review and too little time. The Test Center is our answer: upload each test when you get it back, and it is filed and ready to redo whenever you have the time.</p>
-  <p>Redoing old tests is one of the best-studied ways to remember material. Practising recall works better than rereading,<sup><a href="#n1">1</a></sup> and spreading that practice over weeks works better than cramming it into a few days.<sup><a href="#n2">2</a></sup> It also fits how we tutor: we want students doing the thinking themselves, not watching it done.<sup><a href="#n3">3</a></sup></p>
+  <div class="toggle-all"><button type="button" id="toggle-all" aria-controls="guide-sections">Expand all</button></div>
 
-  <h2><span class="num">2.</span>Three ways to use it</h2>
-  <ol class="plain">
-    <li><strong>Quizzes, to get ready for tests.</strong> Before a unit test, make a practice copy of that unit's quizzes: a new quiz on the same skills, with different questions and its own answer key.</li>
-    <li><strong>Tests, to get ready for exams.</strong> Every unit test you upload becomes a blank copy to redo before the exam.</li>
-    <li><strong>Keeping your tutor in the picture.</strong> Uploading through the semester, not just at the end, shows us how the course is going, which units went well and which need another look, while there is still time to act on it.</li>
-  </ol>
-
-  <h2><span class="num">3.</span>How it works</h2>
-  <ol class="plain">
-    <li><strong>Upload each test or quiz you get back.</strong> From the Test Center, choose Upload a test, then take a photo of each page (they are combined into one file) or add a PDF. Tests from a course you don't get tutoring in are welcome too: choose “Another course (not tutoring)”.</li>
-    <li><strong>It sorts itself.</strong> We work out its title, whether it is a test or a quiz, which unit it belongs to, and your mark if one is written on it. A test from another course is filed under the matching subject if you have one, or under its own course. You can change any of these with the pencil on its row.</li>
-    <li><strong>Find it in one list.</strong> Your tests and quizzes are listed newest first, one tab per subject or course. Show only tests or only quizzes, search by name (“trig test” finds Trigonometry Test 1), or switch to By unit to see them sorted by unit.</li>
-    <li><strong>You get a blank copy and an answer key.</strong> Within a few minutes, every upload has a clean blank copy to redo and an answer key with the work shown. Diagrams from your test go into the blank copy too. If you wrote on one, it is redrawn clean.</li>
-    <li><strong>Open a test to see it full screen.</strong> Switch between your original, the blank copy and the answer key, or download them.</li>
-    <li><strong>Make a practice copy for more practice.</strong> Choose Generate practice copy above the test. It writes a new version with different questions on the same skills, plus its own answer key, in a minute or two. Questions with a diagram keep the same diagram and ask something new about it.</li>
-    <li><strong>Flag anything you are stuck on.</strong> Open Question help and tap the question's number. Your tutor sees it before your next lesson, so you can go over it together.</li>
-  </ol>
-  <p><strong>Got a syllabus?</strong> It's optional, but a photo or PDF of your teacher's course outline (Upload syllabus, beside Upload a test) sorts your tests into your class's units. Without one, math, biology and chemistry units follow the Ontario curriculum. If your teacher never gave one out, choose No syllabus available.</p>
-  <p class="aside">The blank copies and answer keys are made by AI. They are usually right, but not always. If a question or an answer looks wrong, open Question help, choose “Does a question look wrong?” or “Does an answer look wrong?” and tap the number. It helps us fix it.</p>
-
-  <h2><span class="num">4.</span>For parents</h2>
-  <p>Parents see the same Test Center in their own portal and can upload tests on their child's behalf. The first time anyone opens it, a short tour shows how it works; you can replay it at any time with How it works.</p>
-
-  <h2><span class="num">5.</span>Common questions</h2>
-  <dl class="qa">
-    <div><dt>What can I upload?</dt><dd>Photos (JPG or PNG, up to 12 pages at once) or a PDF, up to 10 MB, one test or quiz per upload. A long scrolling screenshot works too; it is split into pages for you.</dd></div>
-    <div><dt>How many practice copies can I make?</dt><dd>Up to 3 of each test, and up to 5 a day.</dd></div>
-    <div><dt>What if a test can't be read?</dt><dd>It shows as “We couldn't read this one.” Remove it (the pencil on its row, then Remove), then try a clearer photo, or a PDF.</dd></div>
-    <div><dt>Can I remove a test?</dt><dd>Yes. Tap the pencil on its row, then Remove, and confirm. It is gone for good, with its blank copy, answer key and practice copies, and your tutor won't see it either. You can't remove a test while it is still being prepared; try again in a few minutes.</dd></div>
-    <div><dt>Who can see my tests?</dt><dd>You, your parent, your Magnolia tutor and the Magnolia team. Your tutor can see your blank copies and the questions you flag.</dd></div>
-    <div><dt>Can I upload tests from a course I'm not tutored in?</dt><dd>Yes. Choose “Another course (not tutoring)” when you upload. It gets its own tab, and you get the same blank copy, answer key and practice copies.</dd></div>
-    <div><dt>Why are some of my tests in “Not in a unit yet”?</dt><dd>In the By unit view, that happens when a test doesn't clearly match a unit, or after a new syllabus changes your units. Choose where each one belongs with Choose a unit.</dd></div>
-  </dl>
+  <div id="guide-sections">
+  <details class="section">
+    <summary><h2><span class="num">1.</span>Why we built it</h2><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+    <div class="body">
+      <p>A marked test shows exactly what a student understands and what they don't. Going over tests during the semester is hard, though. Tutoring time is limited, the course keeps moving, and tests often come back weeks after they were written, when the class is already two units further on.</p>
+      <p>So tests tend to pile up until January, when there is too much to review and too little time. The Test Center is our answer: upload each test when you get it back, and it is filed and ready to redo whenever you have the time.</p>
+      <p>Redoing old tests is one of the best-studied ways to remember material. Practising recall works better than rereading,<sup><a href="#n1">1</a></sup> and spreading that practice over weeks works better than cramming it into a few days.<sup><a href="#n2">2</a></sup> It also fits how we tutor: we want students doing the thinking themselves, not watching it done.<sup><a href="#n3">3</a></sup></p>
+    </div>
+  </details>
+  <details class="section">
+    <summary><h2><span class="num">2.</span>Three ways to use it</h2><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+    <div class="body">
+      <div class="items">
+      <details class="item">
+        <summary><span class="n">1</span><span class="t">Quizzes, to get ready for tests.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Before a unit test, make a practice copy of that unit's quizzes: a new quiz on the same skills, with different questions and its own answer key.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="n">2</span><span class="t">Tests, to get ready for exams.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Every unit test you upload becomes a blank copy to redo before the exam.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="n">3</span><span class="t">Keeping your tutor in the picture.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Uploading through the semester, not just at the end, shows us how the course is going, which units went well and which need another look, while there is still time to act on it.</p></div>
+      </details>
+      </div>
+    </div>
+  </details>
+  <details class="section">
+    <summary><h2><span class="num">3.</span>How it works</h2><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+    <div class="body">
+      <div class="items">
+      <details class="item">
+        <summary><span class="n">1</span><span class="t">Upload each test or quiz you get back.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>From the Test Center, choose Upload a test, then take a photo of each page (they are combined into one file) or add a PDF. Tests from a course you don't get tutoring in are welcome too: choose “Another course (not tutoring)”.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="n">2</span><span class="t">It sorts itself.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>We work out its title, whether it is a test or a quiz, which unit it belongs to, and your mark if one is written on it. A test from another course is filed under the matching subject if you have one, or under its own course. You can change any of these with the pencil on its row.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="n">3</span><span class="t">Find it in one list.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Your tests and quizzes are listed newest first, one tab per subject or course. Show only tests or only quizzes, search by name (“trig test” finds Trigonometry Test 1), or switch to By unit to see them sorted by unit.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="n">4</span><span class="t">You get a blank copy and an answer key.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Within a few minutes, every upload has a clean blank copy to redo and an answer key with the work shown. Diagrams from your test go into the blank copy too. If you wrote on one, it is redrawn clean.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="n">5</span><span class="t">Open a test to see it full screen.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Switch between your original, the blank copy and the answer key, or download them.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="n">6</span><span class="t">Make a practice copy for more practice.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Choose Generate practice copy above the test. It writes a new version with different questions on the same skills, plus its own answer key, in a minute or two. Questions with a diagram keep the same diagram and ask something new about it.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="n">7</span><span class="t">Flag anything you are stuck on.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Open Question help and tap the question's number. Your tutor sees it before your next lesson, so you can go over it together.</p></div>
+      </details>
+      </div>
+      <p><strong>Got a syllabus?</strong> It's optional, but a photo or PDF of your teacher's course outline (Upload syllabus, beside Upload a test) sorts your tests into your class's units. Without one, math, biology and chemistry units follow the Ontario curriculum. If your teacher never gave one out, choose No syllabus available.</p>
+      <p class="aside">The blank copies and answer keys are made by AI. They are usually right, but not always. If a question or an answer looks wrong, open Question help, choose “Does a question look wrong?” or “Does an answer look wrong?” and tap the number. It helps us fix it.</p>
+    </div>
+  </details>
+  <details class="section">
+    <summary><h2><span class="num">4.</span>For parents</h2><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+    <div class="body">
+      <p>Parents see the same Test Center in their own portal and can upload tests on their child's behalf. The first time anyone opens it, a short tour shows how it works; you can replay it at any time with How it works.</p>
+    </div>
+  </details>
+  <details class="section">
+    <summary><h2><span class="num">5.</span>Common questions</h2><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+    <div class="body">
+      <div class="items">
+      <details class="item">
+        <summary><span class="t">What can I upload?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Photos (JPG or PNG, up to 12 pages at once) or a PDF, up to 10 MB, one test or quiz per upload. A long scrolling screenshot works too; it is split into pages for you.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="t">How many practice copies can I make?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Up to 3 of each test, and up to 5 a day.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="t">What if a test can't be read?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>It shows as “We couldn't read this one.” Remove it (the pencil on its row, then Remove), then try a clearer photo, or a PDF.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="t">Can I remove a test?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Yes. Tap the pencil on its row, then Remove, and confirm. It is gone for good, with its blank copy, answer key and practice copies, and your tutor won't see it either. You can't remove a test while it is still being prepared; try again in a few minutes.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="t">Who can see my tests?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>You, your parent, your Magnolia tutor and the Magnolia team. Your tutor can see your blank copies and the questions you flag.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="t">Can I upload tests from a course I'm not tutored in?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Yes. Choose “Another course (not tutoring)” when you upload. It gets its own tab, and you get the same blank copy, answer key and practice copies.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="t">Why are some of my tests in “Not in a unit yet”?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>In the By unit view, that happens when a test doesn't clearly match a unit, or after a new syllabus changes your units. Choose where each one belongs with Choose a unit.</p></div>
+      </details>
+      </div>
+    </div>
+  </details>
+  </div>
 
   <p class="signoff">Questions about the Test Center? Write to us at hello@magnolia-education.com.</p>
   <p>The Magnolia team</p>
@@ -353,6 +474,30 @@
     setText('f-copyright', H.footer.copyright);
     setText('f-funfact', H.footer.funFact);
   }
+
+  // Expand all / Collapse all. The label says what a press will do: everything open means it
+  // collapses, anything closed means it expands.
+  var toggle = document.getElementById('toggle-all');
+  var all = Array.prototype.slice.call(document.querySelectorAll('#guide-sections details'));
+  function sync() {
+    var everyOpen = all.every(function (d) { return d.open; });
+    toggle.textContent = everyOpen ? 'Collapse all' : 'Expand all';
+  }
+  toggle && toggle.addEventListener('click', function () {
+    var open = !all.every(function (d) { return d.open; });
+    all.forEach(function (d) { d.open = open; });
+    sync();
+  });
+  all.forEach(function (d) { d.addEventListener('toggle', sync); });
+
+  // A footnote link points into the notes, which are always open; a link to an item inside a
+  // closed section opens it first.
+  document.querySelectorAll('.sheet a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var t = document.querySelector(a.getAttribute('href'));
+      for (var p = t && t.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
+    });
+  });
 
   // Hamburger
   var hamburger = document.getElementById('hamburger');
