@@ -12,6 +12,9 @@
 # /portal/dashboard is where the homework lives in the app; this is the page.
 /homework       /homework.html     200
 
+# The exam study guide, the address the exam-season email links to. Pinned like /test-center.
+/examstudyguide /examstudyguide.html 200
+
 # Jobs: the admin role and the tutor role. Pinned like /test-center so the address the hiring
 # emails link to never depends on pretty-URL shadowing. The tutor form itself stays at /apply.
 /jobs           /jobs.html         200
