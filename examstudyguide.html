@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K7DCX7CEJ9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-K7DCX7CEJ9');
+  </script>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple plan for the weeks before exams: why redoing old tests works, a week-by-week plan, how to redo a test in the Test Center, and the Practice Exam Party." />
+  <meta property="og:title" content="Getting ready for exams | Magnolia Education" />
+  <meta property="og:description" content="A simple plan for the weeks before exams: why redoing old tests works, a week-by-week plan, how to redo a test in the Test Center, and the Practice Exam Party." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://magnolia-education.com/examstudyguide" />
+  <meta property="og:image" content="https://magnolia-education.com/images/CLOUDSURFING.png" />
+  <meta property="og:site_name" content="Magnolia Education" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Getting ready for exams | Magnolia Education" />
+  <meta name="twitter:description" content="A simple plan for the weeks before exams: why redoing old tests works, a week-by-week plan, how to redo a test in the Test Center, and the Practice Exam Party." />
+  <link rel="canonical" href="https://magnolia-education.com/examstudyguide" />
+  <!-- DEV TOOL: Preload tuned image styles before paint (local only) -->
+  <script src="dev/image-tuner-preload.js"></script>
+  <title>Getting ready for exams | Magnolia Education</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="content.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #3D4466;
+      --coral: #E8836A;
+      --coral-pale: #FDF0EC;
+      --cream: #FBF8F2;
+      --beige: #EDE8E0;
+      --white: #ffffff;
+      --text: #2a2a2a;
+      --text-light: #5a5a6a;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body { font-family: var(--font-body); color: var(--text); background: #fff; overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--navy);
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 68px; display: flex; align-items: center;
+      padding: 0 48px; gap: 40px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
+    .nav-logo img { height: 38px; width: auto; }
+    .nav-logo-text { font-family: var(--font-display); font-size: 1.25rem; color: var(--white); font-weight: 500; letter-spacing: 0.02em; }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a, .nav-dropdown > a {
+      color: rgba(255,255,255,0.88); font-size: 0.9rem; text-decoration: none;
+      font-weight: 400; letter-spacing: 0.01em; transition: color .2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown > a::after { content: ' ▾'; font-size: 0.7em; opacity: 0.7; }
+    .nav-dropdown-menu {
+      display: none; position: absolute; top: 100%; left: 0;
+      background: var(--navy); border-top: 2px solid var(--coral);
+      min-width: 180px; padding: 8px 0;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .nav-dropdown:hover .nav-dropdown-menu { display: block; }
+    .nav-dropdown-menu a { display: block; padding: 10px 20px; color: rgba(255,255,255,0.8); font-size: 0.875rem; }
+    .nav-dropdown-menu a:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .nav-cta {
+      background: var(--coral); color: #fff !important; padding: 9px 22px;
+      border-radius: 6px; font-weight: 500; font-size: 0.875rem !important;
+      transition: background .2s, transform .15s !important;
+    }
+    .nav-cta:hover { background: #d96e54 !important; transform: translateY(-1px); }
+    .nav-login {
+      border: 1px solid rgba(255,255,255,0.45); color: #fff !important;
+      padding: 8px 20px; border-radius: 6px; font-weight: 500; font-size: 0.875rem !important;
+      transition: background .2s, border-color .2s !important;
+    }
+    .nav-login:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.8); }
+
+    /* ── HAMBURGER ── */
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      padding: 8px; margin-left: auto; background: none; border: none;
+    }
+    .nav-hamburger span { display: block; width: 24px; height: 2px; background: rgba(255,255,255,0.88); border-radius: 2px; transition: transform .3s, opacity .3s; }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav drawer */
+    .nav-mobile {
+      display: none; position: fixed;
+      top: 68px; left: 0; right: 0; bottom: 0;
+      background-color: #3D4466; z-index: 9999;
+      padding: 2rem 1.5rem; overflow-y: auto;
+    }
+    .nav-mobile.open { display: block; }
+    .nav-mobile a { display: block; color: rgba(255,255,255,0.85); font-size: 1rem; text-decoration: none; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .nav-mobile a:last-child { border-bottom: none; }
+    /* The bar hands over to the drawer at 1000px now, where it used to hold on to 600px.
+       Its content needs about 950px. Below that the logo wraps to two lines and "Book a
+       Consultation" wraps inside its own button -- which the live site does today between
+       roughly 600px and 780px. Nothing looked wrong from the outside because the logo's
+       `margin-right: auto` soaks up every spare pixel, so the bar never overflows its box;
+       it just quietly squashes. Adding a sixth item widened that band to about 1000px.
+       Handing over before the bar breaks fixes the new band and the old one together, and
+       the drawer carries both buttons.
+       The page's own `@media (max-width: 600px)` copy of these two rules further down is
+       now redundant rather than wrong, so it is left alone. */
+    @media (max-width: 1000px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+    .nav-mobile .mobile-login {
+      display: block; margin-top: 16px; border: 1px solid rgba(255,255,255,0.45); color: #fff;
+      text-align: center; padding: 13px; border-radius: 8px; font-weight: 600; text-decoration: none;
+    }
+    .nav-mobile .mobile-cta { display: block; margin-top: 16px; background: var(--coral); color: #fff; text-align: center; padding: 14px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+
+
+    /* ── FOOTER ── */
+    footer { background: #2a2d40; color: rgba(255,255,255,0.7); padding: 64px 48px 32px; }
+    .footer-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand img { height: 36px; margin-bottom: 16px; }
+    .footer-brand p { font-size: 0.875rem; line-height: 1.7; color: rgba(255,255,255,0.55); max-width: 260px; }
+    .footer-tagline-text { font-family: var(--font-display); font-size: 1rem; color: rgba(255,255,255,0.7); font-style: italic; margin-top: 12px; }
+    .footer-col h4 { color: #fff; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+    .footer-col a { display: block; color: rgba(255,255,255,0.55); font-size: 0.875rem; text-decoration: none; margin-bottom: 10px; transition: color .2s; }
+    .footer-col a:hover { color: rgba(255,255,255,0.9); }
+    .footer-bottom { max-width: 1120px; margin: 0 auto; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+    .footer-fun-fact { font-size: 0.78rem; color: rgba(255,255,255,0.35); font-style: italic; max-width: 440px; text-align: right; }
+
+    /* ── RESPONSIVE (nav and footer, as on the other pages) ── */
+    @media print { nav, .nav-mobile, footer { display: none !important; } }
+    @media (max-width: 960px) {
+      nav { padding: 0 24px; gap: 20px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 0 20px; }
+      footer { padding: 48px 20px 24px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-fun-fact { text-align: left; max-width: none; }
+    }
+
+    /* ── THE GUIDE: one sheet on the site's cream, like the other guides. Every section, and every
+       item inside one, opens and closes (Rachit, 2026-12-17: "making it all collapsable sections.
+       Even the subsections should be obviously clickable and collapsable"). They are <details>,
+       so they work with no script and the browser's find-in-page opens the one that matches. ── */
+    .guide-page { background: var(--cream); padding: calc(68px + 2.5rem) 16px 2.5rem; font-size: 16.5px; line-height: 1.65; }
+    .sheet { --coral-text: #bc5038; --shadow: rgba(61, 68, 102, 0.10);
+      max-width: 8.5in; margin: 0 auto; background: var(--white); box-shadow: 0 1px 3px var(--shadow), 0 12px 32px var(--shadow);
+      padding: clamp(1.5rem, 7vw, 0.9in) clamp(1.25rem, 8vw, 1in); color: var(--text-light); }
+    .letterhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1rem;
+      font-size: 0.8rem; color: var(--text-light); padding-bottom: 0.7rem; border-bottom: 1.5px solid var(--beige); }
+    .letterhead b { font-weight: 700; color: var(--coral); letter-spacing: 0.15em; text-transform: uppercase; font-size: 0.82rem; }
+    .sheet h1 { font-family: var(--font-display); font-weight: 500; color: var(--navy); font-size: clamp(2.1rem, 6vw, 2.8rem); line-height: 1.1; margin: 1.6rem 0 0; text-wrap: balance; }
+    .sheet .subtitle { font-style: italic; color: var(--text-light); margin-top: 0.3rem; }
+    .sheet .lead { font-size: 1.1rem; color: var(--text); margin-top: 1.4rem; }
+    .sheet p + p { margin-top: 0.75rem; }
+    .sheet strong { font-weight: 600; color: var(--navy); }
+    .sheet a { color: var(--coral-text); font-weight: 600; text-underline-offset: 3px; }
+    .sheet a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+    .sheet sup { font-size: 0.7em; line-height: 0; }
+    .sheet sup a { text-decoration: none; }
+
+    /* The timeline across the top. */
+    .tl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 1.6rem; }
+    .tl div { background: var(--cream); border-top: 4px solid var(--beige); padding: 12px 12px 14px; border-radius: 0 0 6px 6px; }
+    .tl div.hot { border-top-color: var(--coral); background: var(--coral-pale); }
+    .tl b { display: block; font-size: 0.8rem; font-weight: 500; color: var(--text-light); }
+    .tl span { display: block; font-weight: 600; font-size: 0.92rem; line-height: 1.3; margin-top: 4px; color: var(--navy); }
+    @media (max-width: 700px) {
+      .tl { grid-template-columns: minmax(0, 1fr); }
+      .tl div { border-top: 0; border-left: 4px solid var(--beige); border-radius: 0 6px 6px 0; }
+      .tl div.hot { border-left-color: var(--coral); }
+    }
+
+    .toggle-all { display: flex; justify-content: flex-end; margin-top: 1.6rem; }
+    .toggle-all button { font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--navy); background: none;
+      border: 1px solid var(--beige); border-radius: 999px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
+    .toggle-all button:hover { background: var(--cream); }
+    .toggle-all button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+    /* A section: a numbered heading row with a chevron, the whole row clickable. */
+    details { scroll-margin-top: 84px; }
+    summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.75rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; border-radius: 6px; }
+    summary .chev { margin-left: auto; flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--cream); color: var(--navy); transition: transform .2s, background .2s; }
+    summary .chev svg { width: 16px; height: 16px; }
+    details[open] > summary .chev { transform: rotate(180deg); }
+    summary:hover .chev { background: var(--coral-pale); color: var(--coral-text); }
+
+    details.section { border-top: 1.5px solid var(--beige); margin-top: 0.5rem; }
+    details.section > summary { padding: 1.1rem 0; }
+    details.section > summary h2 { font-family: var(--font-display); font-weight: 500; color: var(--navy); font-size: 1.55rem; line-height: 1.2; display: flex; gap: 0.6rem; }
+    details.section > summary h2 .num { color: var(--coral); min-width: 1.2rem; }
+    details.section > summary:hover h2 { color: var(--coral-text); }
+    details.section > .body { padding: 0 0 1.4rem; }
+    details.section:last-of-type { border-bottom: 1.5px solid var(--beige); }
+
+    /* An item inside a section: a card-like row, the title in bold. */
+    .items { display: flex; flex-direction: column; gap: 8px; margin-top: 0.9rem; }
+    details.item { border: 1px solid var(--beige); border-radius: 10px; background: var(--white); transition: border-color .2s; }
+    details.item:hover, details.item[open] { border-color: #d9d2c6; }
+    details.item > summary { padding: 12px 14px; min-height: 52px; }
+    details.item > summary .t { font-weight: 600; color: var(--navy); line-height: 1.35; }
+    details.item > summary .n { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--coral-pale); color: var(--coral-text);
+      font-weight: 700; font-size: 0.85rem; display: grid; place-items: center; }
+    details.item > summary .chev { width: 28px; height: 28px; }
+    details.item > .body { padding: 0 14px 14px; }
+    details.item > .body p { margin: 0; }
+
+    /* The Practice Exam Party, set apart like the draft's dashed box. */
+    details.item.bonus { border: 2px dashed var(--coral); }
+    .bonus .tag { flex-shrink: 0; background: var(--coral); color: #fff; font-size: 0.7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 10px; border-radius: 99px; }
+    .mock { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+    .mock div { border: 1px solid var(--beige); border-radius: 10px; padding: 14px 16px; }
+    .mock h3 { font-family: var(--font-display); font-weight: 500; color: var(--navy); font-size: 1.3rem; margin: 0 0 4px; }
+    .mock p { margin: 2px 0 !important; font-size: 0.92rem; }
+    @media (max-width: 600px) { .mock { grid-template-columns: minmax(0, 1fr); } }
+
+    .box { background: var(--coral-pale); border-radius: 10px; padding: 16px 20px; margin-top: 14px; }
+
+    .sheet .signoff { margin-top: 2rem; color: var(--text); }
+    .sheet .notes { border-top: 1px solid var(--beige); margin-top: 2.2rem; padding-top: 0.9rem; font-size: 0.84rem; color: var(--text-light); }
+    .notes ol { padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.3rem; }
+    .notes li { scroll-margin-top: 84px; }
+    @media (max-width: 480px) { .guide-page { font-size: 16px; padding-top: calc(68px + 1rem); padding-bottom: 1rem; } }
+    @media print { details > .body { display: block !important; } summary .chev, .toggle-all { display: none; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="images/MAGNOLIA.PNG" alt="Magnolia flower logo" />
+    <span class="nav-logo-text">Magnolia Education</span>
+  </a>
+  <div class="nav-links">
+    <div class="nav-dropdown">
+      <a href="#">Services</a>
+      <div class="nav-dropdown-menu">
+        <a href="tutoring.html">Tutoring</a>
+        <a href="mock-exams.html">Mock Exams</a>
+        <a href="study-skills.html">Study Skills</a>
+        <a href="prep-cohorts.html">Prep Cohorts</a>
+      </div>
+    </div>
+    <div class="nav-dropdown">
+      <a href="#">About</a>
+      <div class="nav-dropdown-menu">
+        <a href="story.html">Our Story</a>
+        <a href="our-tutors.html">Our Tutors</a>
+      </div>
+    </div>
+    <a href="contact.html">Contact</a>
+    <a href="/login" class="nav-login">Student Login</a>
+    <a href="https://calendly.com/hello-magnolia-education/30min" target="_blank" class="nav-cta">Book a Consultation</a>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV DRAWER -->
+<div class="nav-mobile" id="mobile-nav">
+  <a href="tutoring.html">Tutoring</a>
+  <a href="mock-exams.html">Mock Exams</a>
+  <a href="study-skills.html">Study Skills</a>
+  <a href="prep-cohorts.html">Prep Cohorts</a>
+  <a href="story.html">Our Story</a>
+  <a href="our-tutors.html">Our Tutors</a>
+  <a href="contact.html">Contact</a>
+  <a href="policies.html">Policies</a>
+  <a href="/login" class="mobile-login">Student Login</a>
+  <a href="https://calendly.com/hello-magnolia-education/30min" target="_blank" class="mobile-cta">Book a Consultation</a>
+</div>
+
+<main class="guide-page">
+<article class="sheet">
+  <div class="letterhead">
+    <b>Magnolia Education</b>
+    <span>Guide for students and parents</span>
+  </div>
+
+  <h1>Getting ready for exams</h1>
+  <p class="subtitle">A simple plan for the weeks before exams, and how to use the Test Center to follow it</p>
+
+  <div class="tl">
+    <div><b>About 6 weeks out</b><span>Upload every test and quiz</span></div>
+    <div><b>About 5 weeks out</b><span>Redo one or two early units</span></div>
+    <div><b>Until the week before</b><span>Redo the rest of your unit tests</span></div>
+    <div><b>Exam week</b><span>Review, mix it up and rest</span></div>
+  </div>
+
+  <p class="lead">One of the best ways to prepare for a final exam is to revisit the tests and quizzes you've already written this semester. This guide shows how to do that, week by week, so the last few weeks are review and not a scramble.</p>
+
+  <div class="toggle-all"><button type="button" id="toggle-all" aria-controls="guide-sections">Expand all</button></div>
+
+  <div id="guide-sections">
+  <details class="section">
+    <summary><h2><span class="num">1.</span>Why old tests are the best study material</h2><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+    <div class="body">
+      <p>Your marked tests show exactly what you understand and what you don't. They were written by your teacher, for your class, so they are the closest thing you have to the exam itself.</p>
+      <p>Redoing them works better than rereading notes. Practising recall builds memory more than looking things over,<sup><a href="#r1">1</a></sup> and spreading that practice over a few weeks works better than cramming it into a few nights.<sup><a href="#r2">2</a></sup> Mixing questions from different units, the way an exam does, also helps you learn to spot which method a question needs.<sup><a href="#r3">3</a></sup></p>
+      <p>It helps us too. Going back over your tests lets us see if the same types of mistakes keep coming up, so we can target those areas before the exam.</p>
+    </div>
+  </details>
+  <details class="section">
+    <summary><h2><span class="num">2.</span>The plan, week by week</h2><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+    <div class="body">
+      <div class="items">
+      <details class="item">
+        <summary><span class="n">1</span><span class="t">About 6 weeks out: get everything into the Test Center.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Upload every test and quiz from this semester, and your course syllabus if you have one. Each one comes back as a blank copy to redo and an answer key with the work shown. The sooner they're in, the more time there is to use them.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="n">2</span><span class="t">About 5 weeks out: redo one or two early units.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Pick one or two early units and redo a test from each. Then you'll know what it feels like and what to expect when you start in earnest. If a busy week or a school break doesn't leave room, that's fine; start the week after.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="n">3</span><span class="t">Until the week before your exams: redo the rest of your unit tests.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>This is the most important part of the plan. Work through the blank copies you haven't done yet, one unit at a time, starting with the units you found hardest. Aim to have them all done the weekend before your first exam. Spreading this over several weeks works far better than studying only in the week before the exam.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="n">4</span><span class="t">Exam week: mix it up and rest.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>If you want more practice, make practice copies of your weakest units, redo questions you flagged, and mix questions from different units. Get a good night's sleep before the exam. It matters more than one more late night of studying.</p></div>
+      </details>
+      <details class="item bonus">
+        <summary><span class="tag">Bonus prep</span><span class="t">The Practice Exam Party</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Want a dress rehearsal before the real thing? On Saturday, January 23, the weekend before exams start, we're holding a full-length, in-person practice exam. Students write it under real exam conditions and take home worked solutions. It's open to current students and their friends.</p>
+          <div class="mock">
+            <div><h3>East Toronto</h3><p>Saturday, January 23, 9:30 am</p><p>East End United, 310 Danforth Ave</p></div>
+            <div><h3>West Toronto</h3><p>Saturday, January 23, 1 pm</p><p>Roncesvalles United, 214 Wright Ave</p></div>
+          </div>
+          <p><strong>Interested?</strong> Email us at <a href="mailto:hello@magnolia-education.com">hello@magnolia-education.com</a> so we can plan numbers. Registration opens in the new year. Spots are limited.</p></div>
+      </details>
+      </div>
+    </div>
+  </details>
+  <details class="section">
+    <summary><h2><span class="num">3.</span>How to redo a test</h2><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+    <div class="body">
+      <div class="items">
+      <details class="item">
+        <summary><span class="t">First pass: no notes.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Open or print the blank copy and see what you can do on your own, with a timer set to the time you had in class. It's OK if you can't answer much yet. That shows you where to start.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="t">Second pass: with your notes.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Go through the whole test again, this time with your notes beside you, and fill in what you couldn't do the first time.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="t">Third pass: mark it.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Check every answer against the answer key, and read the work shown, not just the final answer.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="t">Sort your mistakes.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>For each one, ask: didn't know how, a careless slip, or ran out of time? Each kind needs a different fix, and the pattern tells you and your tutor where to spend time.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="t">Flag what you're stuck on.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Tap the question's number in the Test Center. Your tutor sees it before your next lesson, so you can go over it together.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="t">Optional: a practice copy in exam week.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>If you want more practice on a unit during exam week, make a practice copy of its test: new questions on the same skills. If you get those right, you've really got it.</p></div>
+      </details>
+      </div>
+    </div>
+  </details>
+  <details class="section">
+    <summary><h2><span class="num">4.</span>For parents</h2><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+    <div class="body">
+      <p>You don't need to know the math to help. A few things make a big difference:</p>
+      <div class="items">
+      <details class="item">
+        <summary><span class="n">1</span><span class="t">Help get the tests uploaded.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Parents see the same Test Center in their own portal and can upload tests on their child's behalf. A photo of each page works.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="n">2</span><span class="t">Send us the exam date.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Please email your child's exam dates and times to <a href="mailto:hello@magnolia-education.com">hello@magnolia-education.com</a> as soon as you have them. We use these to plan review sessions.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="n">3</span><span class="t">Ask one question each week.</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>"Which test did you redo this week, and how did it go?" Keeping it to one question keeps it from feeling like nagging.</p></div>
+      </details>
+      </div>
+      <div class="box"><p><strong>Want to talk it through?</strong> If you'd like to chat about how the semester is going or how to gear up for exam season, <a href="https://calendly.com/hello-magnolia-education/quick-check-in" target="_blank">book 15 minutes here</a>.</p></div>
+    </div>
+  </details>
+  <details class="section">
+    <summary><h2><span class="num">5.</span>Common questions</h2><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+    <div class="body">
+      <div class="items">
+      <details class="item">
+        <summary><span class="t">What if I don't have some of my old tests?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Ask your teacher if you can see or photograph them. Upload what you can; even a few tests make a difference. Your tutor can fill gaps with practice on those units.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="t">How many practice copies can I make?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Up to 3 of each test, and up to 5 a day, so start early rather than saving it all for the last week.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="t">Can I have extra sessions before exams, or during a school break?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>Yes. Email <a href="mailto:hello@magnolia-education.com">hello@magnolia-education.com</a> and we'll set something up.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="t">Who can see my tests?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>You, your parent, your Magnolia tutor and the Magnolia team.</p></div>
+      </details>
+      <details class="item">
+        <summary><span class="t">How do I use the Test Center?</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        <div class="body"><p>The <a href="/test-center">Test Center guide</a> walks through uploading, blank copies, answer keys and practice copies step by step.</p></div>
+      </details>
+      </div>
+    </div>
+  </details>
+  </div>
+
+  <p class="signoff">Questions about getting ready for exams? Email us at <a href="mailto:hello@magnolia-education.com">hello@magnolia-education.com</a>.</p>
+  <p>The Magnolia team</p>
+
+  <div class="notes">
+    <ol>
+      <li id="r1">Roediger, H. L., &amp; Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. <em>Psychological Science, 17</em>(3), 249–255.</li>
+      <li id="r2">Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., &amp; Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. <em>Psychological Bulletin, 132</em>(3), 354–380.</li>
+      <li id="r3">Rohrer, D., &amp; Taylor, K. (2007). The shuffling of mathematics problems improves learning. <em>Instructional Science, 35</em>(6), 481–498.</li>
+    </ol>
+  </div>
+</article>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="images/MAGNOLIA.PNG" alt="Magnolia Education logo" />
+      <p id="f-tagline"></p>
+      <p class="footer-tagline-text" id="f-quote"></p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="tutoring.html">Tutoring</a>
+      <a href="mock-exams.html">Mock Exams</a>
+      <a href="study-skills.html">Study Skills</a>
+      <a href="prep-cohorts.html">Prep Cohorts</a>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <a href="story.html">Our Story</a>
+      <a href="our-tutors.html">Our Tutors</a>
+      <a href="/apply">Join Our Team</a>
+      <a href="policies.html">Policies</a>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="contact.html">Contact</a>
+      <a href="mailto:hello@magnolia-education.com" style="white-space:nowrap">hello@magnolia-education.com</a>
+      <a href="https://calendly.com/hello-magnolia-education/30min" target="_blank">Book a Consultation</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p id="f-copyright"></p>
+    <p class="footer-fun-fact" id="f-funfact"></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Footer content from content.js
+  const C = window.CONTENT;
+  if (C && C.homepage) {
+    const H = C.homepage;
+    function setText(id, val) {
+      const el = document.getElementById(id);
+      if (el && val != null) el.textContent = val;
+    }
+    setText('f-tagline', H.footer.tagline);
+    setText('f-quote', H.footer.quote);
+    setText('f-copyright', H.footer.copyright);
+    setText('f-funfact', H.footer.funFact);
+  }
+
+  // Expand all / Collapse all. The label says what a press will do: everything open means it
+  // collapses, anything closed means it expands.
+  var toggle = document.getElementById('toggle-all');
+  var all = Array.prototype.slice.call(document.querySelectorAll('#guide-sections details'));
+  function sync() {
+    var everyOpen = all.every(function (d) { return d.open; });
+    toggle.textContent = everyOpen ? 'Collapse all' : 'Expand all';
+  }
+  toggle && toggle.addEventListener('click', function () {
+    var open = !all.every(function (d) { return d.open; });
+    all.forEach(function (d) { d.open = open; });
+    sync();
+  });
+  all.forEach(function (d) { d.addEventListener('toggle', sync); });
+
+  // A footnote link points into the notes, which are always open; a link to an item inside a
+  // closed section opens it first.
+  document.querySelectorAll('.sheet a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var t = document.querySelector(a.getAttribute('href'));
+      for (var p = t && t.parentElement; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
+    });
+  });
+
+  // Hamburger
+  var hamburger = document.getElementById('hamburger');
+  var mobileNav = document.getElementById('mobile-nav');
+  hamburger && hamburger.addEventListener('click', function () {
+    hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+  });
+  mobileNav && mobileNav.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+    });
+  });
+})();
+</script>
+
+<!-- DEV TOOL: Image tuner overlay (local only, inactive in production) -->
+<script src="dev/image-tuner-overlay.js"></script>
+
+</body>
+</html>
